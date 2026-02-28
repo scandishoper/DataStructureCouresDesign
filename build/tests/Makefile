@@ -168,6 +168,20 @@ test_storage/fast:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/build
 .PHONY : test_storage/fast
 
+# Convenience name for target.
+tests/CMakeFiles/test_connectivity.dir/rule:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_connectivity.dir/rule
+.PHONY : tests/CMakeFiles/test_connectivity.dir/rule
+
+# Convenience name for target.
+test_connectivity: tests/CMakeFiles/test_connectivity.dir/rule
+.PHONY : test_connectivity
+
+# fast build rule for target.
+test_connectivity/fast:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_connectivity.dir/build.make tests/CMakeFiles/test_connectivity.dir/build
+.PHONY : test_connectivity/fast
+
 __/src/graph.o: __/src/graph.cpp.o
 .PHONY : __/src/graph.o
 
@@ -175,6 +189,7 @@ __/src/graph.o: __/src/graph.cpp.o
 __/src/graph.cpp.o:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/__/src/graph.cpp.o
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph_crud.dir/build.make tests/CMakeFiles/test_graph_crud.dir/__/src/graph.cpp.o
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_connectivity.dir/build.make tests/CMakeFiles/test_connectivity.dir/__/src/graph.cpp.o
 .PHONY : __/src/graph.cpp.o
 
 __/src/graph.i: __/src/graph.cpp.i
@@ -184,6 +199,7 @@ __/src/graph.i: __/src/graph.cpp.i
 __/src/graph.cpp.i:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/__/src/graph.cpp.i
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph_crud.dir/build.make tests/CMakeFiles/test_graph_crud.dir/__/src/graph.cpp.i
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_connectivity.dir/build.make tests/CMakeFiles/test_connectivity.dir/__/src/graph.cpp.i
 .PHONY : __/src/graph.cpp.i
 
 __/src/graph.s: __/src/graph.cpp.s
@@ -193,6 +209,7 @@ __/src/graph.s: __/src/graph.cpp.s
 __/src/graph.cpp.s:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/__/src/graph.cpp.s
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph_crud.dir/build.make tests/CMakeFiles/test_graph_crud.dir/__/src/graph.cpp.s
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_connectivity.dir/build.make tests/CMakeFiles/test_connectivity.dir/__/src/graph.cpp.s
 .PHONY : __/src/graph.cpp.s
 
 __/src/storage.o: __/src/storage.cpp.o
@@ -218,6 +235,30 @@ __/src/storage.s: __/src/storage.cpp.s
 __/src/storage.cpp.s:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/__/src/storage.cpp.s
 .PHONY : __/src/storage.cpp.s
+
+test_connectivity.o: test_connectivity.cpp.o
+.PHONY : test_connectivity.o
+
+# target to build an object file
+test_connectivity.cpp.o:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_connectivity.dir/build.make tests/CMakeFiles/test_connectivity.dir/test_connectivity.cpp.o
+.PHONY : test_connectivity.cpp.o
+
+test_connectivity.i: test_connectivity.cpp.i
+.PHONY : test_connectivity.i
+
+# target to preprocess a source file
+test_connectivity.cpp.i:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_connectivity.dir/build.make tests/CMakeFiles/test_connectivity.dir/test_connectivity.cpp.i
+.PHONY : test_connectivity.cpp.i
+
+test_connectivity.s: test_connectivity.cpp.s
+.PHONY : test_connectivity.s
+
+# target to generate assembly for a file
+test_connectivity.cpp.s:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_connectivity.dir/build.make tests/CMakeFiles/test_connectivity.dir/test_connectivity.cpp.s
+.PHONY : test_connectivity.cpp.s
 
 test_graph.o: test_graph.cpp.o
 .PHONY : test_graph.o
@@ -300,6 +341,7 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... test_connectivity"
 	@echo "... test_graph"
 	@echo "... test_graph_crud"
 	@echo "... test_storage"
@@ -309,6 +351,9 @@ help:
 	@echo "... __/src/storage.o"
 	@echo "... __/src/storage.i"
 	@echo "... __/src/storage.s"
+	@echo "... test_connectivity.o"
+	@echo "... test_connectivity.i"
+	@echo "... test_connectivity.s"
 	@echo "... test_graph.o"
 	@echo "... test_graph.i"
 	@echo "... test_graph.s"

@@ -1,5 +1,6 @@
-test_version 1 0.00197616
-test_graph 1 0.00236208
-test_graph_crud 1 0.00210796
-test_storage 1 0.00251453
+test_version 1 0.00217822
+test_graph 1 0.00215249
+test_graph_crud 1 0.00165004
+test_storage 1 0.00199628
+test_connectivity 1 0.00174921
 ---

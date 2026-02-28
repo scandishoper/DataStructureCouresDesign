@@ -178,6 +178,19 @@ test_storage/fast:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/build
 .PHONY : test_storage/fast
 
+#=============================================================================
+# Target rules for targets named test_connectivity
+
+# Build rule for target.
+test_connectivity: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_connectivity
+.PHONY : test_connectivity
+
+# fast build rule for target.
+test_connectivity/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_connectivity.dir/build.make tests/CMakeFiles/test_connectivity.dir/build
+.PHONY : test_connectivity/fast
+
 src/graph.o: src/graph.cpp.o
 .PHONY : src/graph.o
 
@@ -260,6 +273,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... netdesign"
+	@echo "... test_connectivity"
 	@echo "... test_graph"
 	@echo "... test_graph_crud"
 	@echo "... test_storage"

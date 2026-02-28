@@ -49,3 +49,17 @@ add_test(
 set_tests_properties(test_storage PROPERTIES
     PASS_REGULAR_EXPRESSION "\\[OK\\] all tests passed"
 )
+
+# Unit test for graph connectivity
+add_executable(test_connectivity test_connectivity.cpp ${CMAKE_SOURCE_DIR}/src/graph.cpp)
+target_include_directories(test_connectivity PRIVATE ${CMAKE_SOURCE_DIR}/include)
+
+add_test(
+    NAME test_connectivity
+    COMMAND test_connectivity
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+)
+
+set_tests_properties(test_connectivity PROPERTIES
+    PASS_REGULAR_EXPRESSION "\\[OK\\] all tests passed"
+)

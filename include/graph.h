@@ -74,6 +74,10 @@ public:
     // 工具函数：计算边权值（欧氏距离，四舍五入）
     long long getEdgeWeight(int from, int to) const;
 
+    // 连通性分析
+    bool isConnected() const;
+    std::vector<std::vector<int>> connectedComponents() const;
+
     // 清空数据
     void clear();
 

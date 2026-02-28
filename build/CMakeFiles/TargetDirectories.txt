@@ -5,6 +5,7 @@
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_graph.dir
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_graph_crud.dir
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_storage.dir
+/home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_connectivity.dir
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test.dir
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/edit_cache.dir
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/rebuild_cache.dir

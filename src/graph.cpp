@@ -5,6 +5,8 @@
 #include <cstdlib>
 #include <cmath>
 #include <numeric>
+#include <queue>
+#include <set>
 
 Graph::Graph() = default;
 
@@ -426,4 +428,110 @@ long long Graph::getEdgeWeight(int from, int to) const {
     double dy = cityFrom->y - cityTo->y;
     double dist = std::sqrt(dx * dx + dy * dy);
     return std::llround(dist);
+}
+
+// ============ 连通性分析 ============
+
+bool Graph::isConnected() const {
+    // 空图定义为连通
+    if (cities_.empty()) {
+        return true;
+    }
+
+    // 单点连通
+    if (cities_.size() == 1) {
+        return true;
+    }
+
+    // 使用 BFS 检查是否所有顶点都在一个连通分量中
+    std::set<int> visited;
+    std::queue<int> q;
+    
+    // 从第一个城市开始BFS
+    q.push(cities_[0].id);
+    visited.insert(cities_[0].id);
+
+    while (!q.empty()) {
+        int currentId = q.front();
+        q.pop();
+
+        // 找到所有与currentId相邻的城市
+        for (const auto& edge : edges_) {
+            int neighborId = -1;
+            if (edge.from == currentId) {
+                neighborId = edge.to;
+            } else if (edge.to == currentId) {
+                neighborId = edge.from;
+            }
+
+            if (neighborId != -1 && visited.find(neighborId) == visited.end()) {
+                visited.insert(neighborId);
+                q.push(neighborId);
+            }
+        }
+    }
+
+    // 如果访问的顶点数等于总城市数，则连通
+    return visited.size() == cities_.size();
+}
+
+std::vector<std::vector<int>> Graph::connectedComponents() const {
+    std::vector<std::vector<int>> result;
+
+    // 空图返回空结果
+    if (cities_.empty()) {
+        return result;
+    }
+
+    std::set<int> visited;
+    std::vector<int> cityIds;
+    for (const auto& city : cities_) {
+        cityIds.push_back(city.id);
+    }
+    std::sort(cityIds.begin(), cityIds.end());
+
+    // 对每个未访问的城市进行BFS，找到其连通分量
+    for (int cityId : cityIds) {
+        if (visited.find(cityId) != visited.end()) {
+            continue;
+        }
+
+        std::vector<int> component;
+        std::queue<int> q;
+        q.push(cityId);
+        visited.insert(cityId);
+
+        while (!q.empty()) {
+            int currentId = q.front();
+            q.pop();
+            component.push_back(currentId);
+
+            // 找到所有与currentId相邻的城市
+            for (const auto& edge : edges_) {
+                int neighborId = -1;
+                if (edge.from == currentId) {
+                    neighborId = edge.to;
+                } else if (edge.to == currentId) {
+                    neighborId = edge.from;
+                }
+
+                if (neighborId != -1 && visited.find(neighborId) == visited.end()) {
+                    visited.insert(neighborId);
+                    q.push(neighborId);
+                }
+            }
+        }
+
+        // 组件内排序
+        std::sort(component.begin(), component.end());
+        result.push_back(component);
+    }
+
+    // 按组件最小id排序
+    std::sort(result.begin(), result.end(),
+              [](const std::vector<int>& a, const std::vector<int>& b) {
+                  return a[0] < b[0];
+              });
+
+    return result;
 }

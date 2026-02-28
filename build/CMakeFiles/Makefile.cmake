@@ -149,4 +149,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "tests/CMakeFiles/test_graph.dir/DependInfo.cmake"
   "tests/CMakeFiles/test_graph_crud.dir/DependInfo.cmake"
   "tests/CMakeFiles/test_storage.dir/DependInfo.cmake"
+  "tests/CMakeFiles/test_connectivity.dir/DependInfo.cmake"
   )

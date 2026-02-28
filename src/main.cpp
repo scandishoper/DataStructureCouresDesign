@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include "storage.h"
+#include "graph.h"
 
 void printHelp() {
     std::cout << "Usage:\n"
@@ -24,24 +25,18 @@ int main(int argc, char* argv[]) {
         printHelp();
         return 0;
     } else if (cmd == "--load") {
-        // netdesign --load <cities> <edges> --stats
-        if (argc < 5) {
-            std::cerr << "[ERR:ERR_INVALID_PARAM] Usage: netdesign --load <cities> <edges> --stats" << std::endl;
+        // netdesign --load <cities> <edges> [--stats|--connected|--components]
+        if (argc < 4) {
+            std::cerr << "[ERR:ERR_INVALID_PARAM] Usage: netdesign --load <cities> <edges> [--stats|--connected|--components]" << std::endl;
             return 1;
         }
 
         std::string citiesFile = argv[2];
         std::string edgesFile = argv[3];
-        std::string statsCmd = argv[4];
+        std::string subCmd = (argc > 4) ? argv[4] : "--stats";
 
-        if (statsCmd != "--stats") {
-            std::cerr << "[ERR:ERR_INVALID_PARAM] Expected --stats as 4th argument" << std::endl;
-            return 1;
-        }
-
+        // 创建Storage并加载
         Storage storage;
-
-        // 加载城市
         StorageErrorInfo cityErr = storage.loadCities(citiesFile);
         if (cityErr.error != StorageError::OK) {
             std::string errCode = "ERR_UNKNOWN";
@@ -58,7 +53,6 @@ int main(int argc, char* argv[]) {
             return 1;
         }
 
-        // 加载边
         StorageErrorInfo edgeErr = storage.loadEdges(edgesFile);
         if (edgeErr.error != StorageError::OK) {
             std::string errCode = "ERR_UNKNOWN";
@@ -76,10 +70,42 @@ int main(int argc, char* argv[]) {
             return 1;
         }
 
-        // 输出统计信息
-        std::cout << "[OK] cities=" << storage.getCityCount() 
-                  << " edges=" << storage.getEdgeCount() << std::endl;
-        return 0;
+        // 构建Graph用于连通性分析
+        Graph graph;
+        for (const auto& city : storage.getCities()) {
+            graph.addCity(city.id, city.name, city.x, city.y);
+        }
+        for (const auto& edge : storage.getEdges()) {
+            graph.addEdge(edge.u_id, edge.v_id);
+        }
+
+        // 处理不同的子命令
+        if (subCmd == "--stats") {
+            std::cout << "[OK] cities=" << storage.getCityCount() 
+                      << " edges=" << storage.getEdgeCount() << std::endl;
+            return 0;
+        } else if (subCmd == "--connected") {
+            bool connected = graph.isConnected();
+            auto comps = graph.connectedComponents();
+            std::cout << "[OK] connected=" << (connected ? "true" : "false") 
+                      << " comps=" << comps.size() << std::endl;
+            return 0;
+        } else if (subCmd == "--components") {
+            auto comps = graph.connectedComponents();
+            std::cout << "[OK] comps=" << comps.size() << std::endl;
+            for (int i = 0; i < static_cast<int>(comps.size()); i++) {
+                std::cout << "[OK] comp#" << (i+1) << " size=" << comps[i].size() << " ids=";
+                for (int j = 0; j < static_cast<int>(comps[i].size()); j++) {
+                    if (j > 0) std::cout << ",";
+                    std::cout << comps[i][j];
+                }
+                std::cout << std::endl;
+            }
+            return 0;
+        } else {
+            std::cerr << "[ERR:ERR_INVALID_PARAM] Unknown subcommand: " << subCmd << std::endl;
+            return 1;
+        }
 
     } else if (cmd == "--save") {
         // netdesign --save <cities> <edges>
