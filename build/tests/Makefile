@@ -140,6 +140,20 @@ test_graph/fast:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/build
 .PHONY : test_graph/fast
 
+# Convenience name for target.
+tests/CMakeFiles/test_storage.dir/rule:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_storage.dir/rule
+.PHONY : tests/CMakeFiles/test_storage.dir/rule
+
+# Convenience name for target.
+test_storage: tests/CMakeFiles/test_storage.dir/rule
+.PHONY : test_storage
+
+# fast build rule for target.
+test_storage/fast:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/build
+.PHONY : test_storage/fast
+
 __/src/graph.o: __/src/graph.cpp.o
 .PHONY : __/src/graph.o
 
@@ -163,6 +177,30 @@ __/src/graph.s: __/src/graph.cpp.s
 __/src/graph.cpp.s:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/__/src/graph.cpp.s
 .PHONY : __/src/graph.cpp.s
+
+__/src/storage.o: __/src/storage.cpp.o
+.PHONY : __/src/storage.o
+
+# target to build an object file
+__/src/storage.cpp.o:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/__/src/storage.cpp.o
+.PHONY : __/src/storage.cpp.o
+
+__/src/storage.i: __/src/storage.cpp.i
+.PHONY : __/src/storage.i
+
+# target to preprocess a source file
+__/src/storage.cpp.i:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/__/src/storage.cpp.i
+.PHONY : __/src/storage.cpp.i
+
+__/src/storage.s: __/src/storage.cpp.s
+.PHONY : __/src/storage.s
+
+# target to generate assembly for a file
+__/src/storage.cpp.s:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/__/src/storage.cpp.s
+.PHONY : __/src/storage.cpp.s
 
 test_graph.o: test_graph.cpp.o
 .PHONY : test_graph.o
@@ -188,6 +226,30 @@ test_graph.cpp.s:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/test_graph.cpp.s
 .PHONY : test_graph.cpp.s
 
+test_storage.o: test_storage.cpp.o
+.PHONY : test_storage.o
+
+# target to build an object file
+test_storage.cpp.o:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/test_storage.cpp.o
+.PHONY : test_storage.cpp.o
+
+test_storage.i: test_storage.cpp.i
+.PHONY : test_storage.i
+
+# target to preprocess a source file
+test_storage.cpp.i:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/test_storage.cpp.i
+.PHONY : test_storage.cpp.i
+
+test_storage.s: test_storage.cpp.s
+.PHONY : test_storage.s
+
+# target to generate assembly for a file
+test_storage.cpp.s:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/test_storage.cpp.s
+.PHONY : test_storage.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -198,12 +260,19 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... test_graph"
+	@echo "... test_storage"
 	@echo "... __/src/graph.o"
 	@echo "... __/src/graph.i"
 	@echo "... __/src/graph.s"
+	@echo "... __/src/storage.o"
+	@echo "... __/src/storage.i"
+	@echo "... __/src/storage.s"
 	@echo "... test_graph.o"
 	@echo "... test_graph.i"
 	@echo "... test_graph.s"
+	@echo "... test_storage.o"
+	@echo "... test_storage.i"
+	@echo "... test_storage.s"
 .PHONY : help
 
 

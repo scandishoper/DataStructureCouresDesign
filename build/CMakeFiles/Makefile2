@@ -86,10 +86,12 @@ clean: tests/clean
 
 # Recursive "all" directory target.
 tests/all: tests/CMakeFiles/test_graph.dir/all
+tests/all: tests/CMakeFiles/test_storage.dir/all
 .PHONY : tests/all
 
 # Recursive "codegen" directory target.
 tests/codegen: tests/CMakeFiles/test_graph.dir/codegen
+tests/codegen: tests/CMakeFiles/test_storage.dir/codegen
 .PHONY : tests/codegen
 
 # Recursive "preinstall" directory target.
@@ -98,6 +100,7 @@ tests/preinstall:
 
 # Recursive "clean" directory target.
 tests/clean: tests/CMakeFiles/test_graph.dir/clean
+tests/clean: tests/CMakeFiles/test_storage.dir/clean
 .PHONY : tests/clean
 
 #=============================================================================
@@ -107,12 +110,12 @@ tests/clean: tests/CMakeFiles/test_graph.dir/clean
 CMakeFiles/netdesign.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/netdesign.dir/build.make CMakeFiles/netdesign.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/netdesign.dir/build.make CMakeFiles/netdesign.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/scandi/DataStructureCouresDesign/build/CMakeFiles --progress-num=1,2,3 "Built target netdesign"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/scandi/DataStructureCouresDesign/build/CMakeFiles --progress-num=1,2,3,4 "Built target netdesign"
 .PHONY : CMakeFiles/netdesign.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/netdesign.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/scandi/DataStructureCouresDesign/build/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/scandi/DataStructureCouresDesign/build/CMakeFiles 4
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/netdesign.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/scandi/DataStructureCouresDesign/build/CMakeFiles 0
 .PHONY : CMakeFiles/netdesign.dir/rule
@@ -124,7 +127,7 @@ netdesign: CMakeFiles/netdesign.dir/rule
 # codegen rule for target.
 CMakeFiles/netdesign.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/netdesign.dir/build.make CMakeFiles/netdesign.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/scandi/DataStructureCouresDesign/build/CMakeFiles --progress-num=1,2,3 "Finished codegen for target netdesign"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/scandi/DataStructureCouresDesign/build/CMakeFiles --progress-num=1,2,3,4 "Finished codegen for target netdesign"
 .PHONY : CMakeFiles/netdesign.dir/codegen
 
 # clean rule for target.
@@ -139,7 +142,7 @@ CMakeFiles/netdesign.dir/clean:
 tests/CMakeFiles/test_graph.dir/all:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/depend
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/scandi/DataStructureCouresDesign/build/CMakeFiles --progress-num=4,5,6 "Built target test_graph"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/scandi/DataStructureCouresDesign/build/CMakeFiles --progress-num=5,6,7 "Built target test_graph"
 .PHONY : tests/CMakeFiles/test_graph.dir/all
 
 # Build rule for subdir invocation for target.
@@ -156,13 +159,45 @@ test_graph: tests/CMakeFiles/test_graph.dir/rule
 # codegen rule for target.
 tests/CMakeFiles/test_graph.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/scandi/DataStructureCouresDesign/build/CMakeFiles --progress-num=4,5,6 "Finished codegen for target test_graph"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/scandi/DataStructureCouresDesign/build/CMakeFiles --progress-num=5,6,7 "Finished codegen for target test_graph"
 .PHONY : tests/CMakeFiles/test_graph.dir/codegen
 
 # clean rule for target.
 tests/CMakeFiles/test_graph.dir/clean:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/clean
 .PHONY : tests/CMakeFiles/test_graph.dir/clean
+
+#=============================================================================
+# Target rules for target tests/CMakeFiles/test_storage.dir
+
+# All Build rule for target.
+tests/CMakeFiles/test_storage.dir/all:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/depend
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/scandi/DataStructureCouresDesign/build/CMakeFiles --progress-num=8,9,10 "Built target test_storage"
+.PHONY : tests/CMakeFiles/test_storage.dir/all
+
+# Build rule for subdir invocation for target.
+tests/CMakeFiles/test_storage.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/scandi/DataStructureCouresDesign/build/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_storage.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/scandi/DataStructureCouresDesign/build/CMakeFiles 0
+.PHONY : tests/CMakeFiles/test_storage.dir/rule
+
+# Convenience name for target.
+test_storage: tests/CMakeFiles/test_storage.dir/rule
+.PHONY : test_storage
+
+# codegen rule for target.
+tests/CMakeFiles/test_storage.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/scandi/DataStructureCouresDesign/build/CMakeFiles --progress-num=8,9,10 "Finished codegen for target test_storage"
+.PHONY : tests/CMakeFiles/test_storage.dir/codegen
+
+# clean rule for target.
+tests/CMakeFiles/test_storage.dir/clean:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/clean
+.PHONY : tests/CMakeFiles/test_storage.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

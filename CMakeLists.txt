@@ -8,7 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include_directories(${CMAKE_SOURCE_DIR}/include)
 
 # Source files
-set(CORE_SOURCES src/graph.cpp)
+set(CORE_SOURCES src/graph.cpp src/storage.cpp)
 
 # Main executable
 add_executable(netdesign src/main.cpp ${CORE_SOURCES})

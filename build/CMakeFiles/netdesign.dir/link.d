@@ -4,6 +4,7 @@ netdesign: \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o \
   CMakeFiles/netdesign.dir/src/main.cpp.o \
   CMakeFiles/netdesign.dir/src/graph.cpp.o \
+  CMakeFiles/netdesign.dir/src/storage.cpp.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/libstdc++.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/libm.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/libm.so \
@@ -41,6 +42,8 @@ netdesign: \
 CMakeFiles/netdesign.dir/src/main.cpp.o:
 
 CMakeFiles/netdesign.dir/src/graph.cpp.o:
+
+CMakeFiles/netdesign.dir/src/storage.cpp.o:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/libstdc++.so:
 

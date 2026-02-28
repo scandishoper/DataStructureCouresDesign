@@ -1,0 +1,4 @@
+id,name,x,y,desc
+1,Beijing,39.9,116.4,
+2,Shanghai,31.2,121.5,hub
+1,Duplicate,23.1,113.3,error

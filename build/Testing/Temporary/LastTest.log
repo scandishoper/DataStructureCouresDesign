@@ -1,10 +1,10 @@
-Start testing: Feb 28 22:49 CST
+Start testing: Mar 01 02:36 CST
 ----------------------------------------------------------
-1/2 Testing: test_version
-1/2 Test: test_version
+1/3 Testing: test_version
+1/3 Test: test_version
 Command: "/home/scandi/DataStructureCouresDesign/build/netdesign" "--version"
 Directory: /home/scandi/DataStructureCouresDesign/build/tests
-"test_version" start time: Feb 28 22:49 CST
+"test_version" start time: Mar 01 02:36 CST
 Output:
 ----------------------------------------------------------
 [OK] version=0.1
@@ -13,15 +13,15 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] version=0\.1]
-"test_version" end time: Feb 28 22:49 CST
+"test_version" end time: Mar 01 02:36 CST
 "test_version" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-2/2 Testing: test_graph
-2/2 Test: test_graph
+2/3 Testing: test_graph
+2/3 Test: test_graph
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_graph"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_graph" start time: Feb 28 22:49 CST
+"test_graph" start time: Mar 01 02:36 CST
 Output:
 ----------------------------------------------------------
 Running Graph unit tests...
@@ -43,8 +43,36 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_graph" end time: Feb 28 22:49 CST
+"test_graph" end time: Mar 01 02:36 CST
 "test_graph" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Feb 28 22:49 CST
+3/3 Testing: test_storage
+3/3 Test: test_storage
+Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_storage"
+Directory: /home/scandi/DataStructureCouresDesign
+"test_storage" start time: Mar 01 02:36 CST
+Output:
+----------------------------------------------------------
+Running Storage unit tests...
+[OK] test_load_cities_success passed
+[OK] test_load_edges_success passed
+[OK] test_duplicate_city_id passed
+[OK] test_edge_bad_endpoint passed
+[OK] test_self_loop passed
+[OK] test_duplicate_edge passed
+[OK] test_file_not_found passed
+[OK] test_load_save_consistency passed
+[OK] test_comment_lines passed
+
+[OK] all tests passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Pass Reason:
+Required regular expression found. Regex=[\[OK\] all tests passed]
+"test_storage" end time: Mar 01 02:36 CST
+"test_storage" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Mar 01 02:36 CST

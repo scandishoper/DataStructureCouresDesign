@@ -1,0 +1,6 @@
+# Test data with comments
+id,name,x,y,desc
+1,Beijing,39.9,116.4,Capital
+# This is a comment
+2,Shanghai,31.2,121.5,Financial
+3,Guangzhou,23.1,113.3,Port

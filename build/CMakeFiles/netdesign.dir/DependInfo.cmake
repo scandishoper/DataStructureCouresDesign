@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/scandi/DataStructureCouresDesign/src/graph.cpp" "CMakeFiles/netdesign.dir/src/graph.cpp.o" "gcc" "CMakeFiles/netdesign.dir/src/graph.cpp.o.d"
   "/home/scandi/DataStructureCouresDesign/src/main.cpp" "CMakeFiles/netdesign.dir/src/main.cpp.o" "gcc" "CMakeFiles/netdesign.dir/src/main.cpp.o.d"
+  "/home/scandi/DataStructureCouresDesign/src/storage.cpp" "CMakeFiles/netdesign.dir/src/storage.cpp.o" "gcc" "CMakeFiles/netdesign.dir/src/storage.cpp.o.d"
   "" "netdesign" "gcc" "CMakeFiles/netdesign.dir/link.d"
   )
 

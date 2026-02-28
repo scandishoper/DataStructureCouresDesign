@@ -21,3 +21,17 @@ add_test(
 set_tests_properties(test_graph PROPERTIES
     PASS_REGULAR_EXPRESSION "\\[OK\\] all tests passed"
 )
+
+# Unit test for storage module
+add_executable(test_storage test_storage.cpp ${CMAKE_SOURCE_DIR}/src/storage.cpp)
+target_include_directories(test_storage PRIVATE ${CMAKE_SOURCE_DIR}/include)
+
+add_test(
+    NAME test_storage
+    COMMAND test_storage
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+)
+
+set_tests_properties(test_storage PROPERTIES
+    PASS_REGULAR_EXPRESSION "\\[OK\\] all tests passed"
+)

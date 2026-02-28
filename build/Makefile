@@ -152,6 +152,19 @@ test_graph/fast:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/build
 .PHONY : test_graph/fast
 
+#=============================================================================
+# Target rules for targets named test_storage
+
+# Build rule for target.
+test_storage: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_storage
+.PHONY : test_storage
+
+# fast build rule for target.
+test_storage/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_storage.dir/build.make tests/CMakeFiles/test_storage.dir/build
+.PHONY : test_storage/fast
+
 src/graph.o: src/graph.cpp.o
 .PHONY : src/graph.o
 
@@ -200,6 +213,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/netdesign.dir/build.make CMakeFiles/netdesign.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/storage.o: src/storage.cpp.o
+.PHONY : src/storage.o
+
+# target to build an object file
+src/storage.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/netdesign.dir/build.make CMakeFiles/netdesign.dir/src/storage.cpp.o
+.PHONY : src/storage.cpp.o
+
+src/storage.i: src/storage.cpp.i
+.PHONY : src/storage.i
+
+# target to preprocess a source file
+src/storage.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/netdesign.dir/build.make CMakeFiles/netdesign.dir/src/storage.cpp.i
+.PHONY : src/storage.cpp.i
+
+src/storage.s: src/storage.cpp.s
+.PHONY : src/storage.s
+
+# target to generate assembly for a file
+src/storage.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/netdesign.dir/build.make CMakeFiles/netdesign.dir/src/storage.cpp.s
+.PHONY : src/storage.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -211,12 +248,16 @@ help:
 	@echo "... test"
 	@echo "... netdesign"
 	@echo "... test_graph"
+	@echo "... test_storage"
 	@echo "... src/graph.o"
 	@echo "... src/graph.i"
 	@echo "... src/graph.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/storage.o"
+	@echo "... src/storage.i"
+	@echo "... src/storage.s"
 .PHONY : help
 
 
