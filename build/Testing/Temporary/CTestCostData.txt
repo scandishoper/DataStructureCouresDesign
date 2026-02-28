@@ -1,11 +1,11 @@
-test_version 22 8.24349e-05
-test_graph 22 0.000112243
-test_graph_crud 22 8.47261e-05
-test_storage 22 0.000106183
-test_connectivity 22 8.06876e-05
-test_min_connect 20 0.000112077
-test_dijkstra 15 0.000152677
-test_tour 10 0.000303022
-test_mst 10 0.000218727
-test_data_gen 5 0.083093
+test_version 24 7.709e-05
+test_graph 24 9.52109e-05
+test_graph_crud 24 9.09326e-05
+test_storage 24 0.000153966
+test_connectivity 24 0.000139868
+test_min_connect 22 0.000158826
+test_dijkstra 17 0.000201409
+test_tour 12 0.000318401
+test_mst 12 0.00026073
+test_data_gen 7 0.0565724
 ---

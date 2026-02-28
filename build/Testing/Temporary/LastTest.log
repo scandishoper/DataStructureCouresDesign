@@ -1,10 +1,10 @@
-Start testing: Mar 01 03:13 CST
+Start testing: Mar 01 03:37 CST
 ----------------------------------------------------------
 1/10 Testing: test_version
 1/10 Test: test_version
 Command: "/home/scandi/DataStructureCouresDesign/build/netdesign" "--version"
 Directory: /home/scandi/DataStructureCouresDesign/build/tests
-"test_version" start time: Mar 01 03:13 CST
+"test_version" start time: Mar 01 03:37 CST
 Output:
 ----------------------------------------------------------
 [OK] version=0.1
@@ -13,7 +13,7 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] version=0\.1]
-"test_version" end time: Mar 01 03:13 CST
+"test_version" end time: Mar 01 03:37 CST
 "test_version" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -21,7 +21,7 @@ Required regular expression found. Regex=[\[OK\] version=0\.1]
 2/10 Test: test_graph
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_graph"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_graph" start time: Mar 01 03:13 CST
+"test_graph" start time: Mar 01 03:37 CST
 Output:
 ----------------------------------------------------------
 Running Graph unit tests...
@@ -43,7 +43,7 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_graph" end time: Mar 01 03:13 CST
+"test_graph" end time: Mar 01 03:37 CST
 "test_graph" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -51,7 +51,7 @@ Required regular expression found. Regex=[\[OK\] all tests passed]
 3/10 Test: test_graph_crud
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_graph_crud"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_graph_crud" start time: Mar 01 03:13 CST
+"test_graph_crud" start time: Mar 01 03:37 CST
 Output:
 ----------------------------------------------------------
 Running Graph CRUD unit tests...
@@ -79,7 +79,7 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_graph_crud" end time: Mar 01 03:13 CST
+"test_graph_crud" end time: Mar 01 03:37 CST
 "test_graph_crud" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -87,7 +87,7 @@ Required regular expression found. Regex=[\[OK\] all tests passed]
 4/10 Test: test_storage
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_storage"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_storage" start time: Mar 01 03:13 CST
+"test_storage" start time: Mar 01 03:37 CST
 Output:
 ----------------------------------------------------------
 Running Storage unit tests...
@@ -107,7 +107,7 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_storage" end time: Mar 01 03:13 CST
+"test_storage" end time: Mar 01 03:37 CST
 "test_storage" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -115,7 +115,7 @@ Required regular expression found. Regex=[\[OK\] all tests passed]
 5/10 Test: test_connectivity
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_connectivity"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_connectivity" start time: Mar 01 03:13 CST
+"test_connectivity" start time: Mar 01 03:37 CST
 Output:
 ----------------------------------------------------------
 Running Graph Connectivity unit tests...
@@ -136,7 +136,7 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_connectivity" end time: Mar 01 03:13 CST
+"test_connectivity" end time: Mar 01 03:37 CST
 "test_connectivity" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -144,7 +144,7 @@ Required regular expression found. Regex=[\[OK\] all tests passed]
 6/10 Test: test_min_connect
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_min_connect"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_min_connect" start time: Mar 01 03:13 CST
+"test_min_connect" start time: Mar 01 03:37 CST
 Output:
 ----------------------------------------------------------
 Running Min Connect unit tests...
@@ -162,7 +162,7 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_min_connect" end time: Mar 01 03:13 CST
+"test_min_connect" end time: Mar 01 03:37 CST
 "test_min_connect" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -170,7 +170,7 @@ Required regular expression found. Regex=[\[OK\] all tests passed]
 7/10 Test: test_dijkstra
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_dijkstra"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_dijkstra" start time: Mar 01 03:13 CST
+"test_dijkstra" start time: Mar 01 03:37 CST
 Output:
 ----------------------------------------------------------
 Running Dijkstra unit tests...
@@ -188,7 +188,7 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_dijkstra" end time: Mar 01 03:13 CST
+"test_dijkstra" end time: Mar 01 03:37 CST
 "test_dijkstra" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -196,7 +196,7 @@ Required regular expression found. Regex=[\[OK\] all tests passed]
 8/10 Test: test_tour
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_tour"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_tour" start time: Mar 01 03:13 CST
+"test_tour" start time: Mar 01 03:37 CST
 Output:
 ----------------------------------------------------------
 Running Tour unit tests...
@@ -214,7 +214,7 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_tour" end time: Mar 01 03:13 CST
+"test_tour" end time: Mar 01 03:37 CST
 "test_tour" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -222,7 +222,7 @@ Required regular expression found. Regex=[\[OK\] all tests passed]
 9/10 Test: test_mst
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_mst"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_mst" start time: Mar 01 03:13 CST
+"test_mst" start time: Mar 01 03:37 CST
 Output:
 ----------------------------------------------------------
 Running MST unit tests...
@@ -241,7 +241,7 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_mst" end time: Mar 01 03:13 CST
+"test_mst" end time: Mar 01 03:37 CST
 "test_mst" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -249,7 +249,7 @@ Required regular expression found. Regex=[\[OK\] all tests passed]
 10/10 Test: test_data_gen
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_data_gen"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_data_gen" start time: Mar 01 03:13 CST
+"test_data_gen" start time: Mar 01 03:37 CST
 Output:
 ----------------------------------------------------------
 Running Data Generation tests...
@@ -351,12 +351,12 @@ Running Data Generation tests...
 
 [OK] all tests passed
 <end of output>
-Test time =   0.42 sec
+Test time =   0.40 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_data_gen" end time: Mar 01 03:13 CST
+"test_data_gen" end time: Mar 01 03:37 CST
 "test_data_gen" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Mar 01 03:13 CST
+End testing: Mar 01 03:37 CST
