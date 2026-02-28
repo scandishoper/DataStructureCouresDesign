@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/scandi/DataStructureCouresDesign/build/cmake_install.cmake",
+		"/home/scandi/DataStructureCouresDesign/build/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

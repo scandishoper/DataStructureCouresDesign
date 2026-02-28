@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/netdesign.dir/link.d CMakeFiles/netdesign.dir/src/main.cpp.o -o netdesign

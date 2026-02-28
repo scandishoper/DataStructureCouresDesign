@@ -1,0 +1,7 @@
+/home/scandi/DataStructureCouresDesign/build/CMakeFiles/netdesign.dir
+/home/scandi/DataStructureCouresDesign/build/CMakeFiles/test.dir
+/home/scandi/DataStructureCouresDesign/build/CMakeFiles/edit_cache.dir
+/home/scandi/DataStructureCouresDesign/build/CMakeFiles/rebuild_cache.dir
+/home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test.dir
+/home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/edit_cache.dir
+/home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/rebuild_cache.dir
