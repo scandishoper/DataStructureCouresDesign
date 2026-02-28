@@ -22,6 +22,20 @@ set_tests_properties(test_graph PROPERTIES
     PASS_REGULAR_EXPRESSION "\\[OK\\] all tests passed"
 )
 
+# Unit test for graph CRUD operations
+add_executable(test_graph_crud test_graph_crud.cpp ${CMAKE_SOURCE_DIR}/src/graph.cpp)
+target_include_directories(test_graph_crud PRIVATE ${CMAKE_SOURCE_DIR}/include)
+
+add_test(
+    NAME test_graph_crud
+    COMMAND test_graph_crud
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+)
+
+set_tests_properties(test_graph_crud PROPERTIES
+    PASS_REGULAR_EXPRESSION "\\[OK\\] all tests passed"
+)
+
 # Unit test for storage module
 add_executable(test_storage test_storage.cpp ${CMAKE_SOURCE_DIR}/src/storage.cpp)
 target_include_directories(test_storage PRIVATE ${CMAKE_SOURCE_DIR}/include)

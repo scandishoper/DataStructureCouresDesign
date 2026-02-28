@@ -141,6 +141,20 @@ test_graph/fast:
 .PHONY : test_graph/fast
 
 # Convenience name for target.
+tests/CMakeFiles/test_graph_crud.dir/rule:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_graph_crud.dir/rule
+.PHONY : tests/CMakeFiles/test_graph_crud.dir/rule
+
+# Convenience name for target.
+test_graph_crud: tests/CMakeFiles/test_graph_crud.dir/rule
+.PHONY : test_graph_crud
+
+# fast build rule for target.
+test_graph_crud/fast:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph_crud.dir/build.make tests/CMakeFiles/test_graph_crud.dir/build
+.PHONY : test_graph_crud/fast
+
+# Convenience name for target.
 tests/CMakeFiles/test_storage.dir/rule:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_storage.dir/rule
 .PHONY : tests/CMakeFiles/test_storage.dir/rule
@@ -160,6 +174,7 @@ __/src/graph.o: __/src/graph.cpp.o
 # target to build an object file
 __/src/graph.cpp.o:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/__/src/graph.cpp.o
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph_crud.dir/build.make tests/CMakeFiles/test_graph_crud.dir/__/src/graph.cpp.o
 .PHONY : __/src/graph.cpp.o
 
 __/src/graph.i: __/src/graph.cpp.i
@@ -168,6 +183,7 @@ __/src/graph.i: __/src/graph.cpp.i
 # target to preprocess a source file
 __/src/graph.cpp.i:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/__/src/graph.cpp.i
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph_crud.dir/build.make tests/CMakeFiles/test_graph_crud.dir/__/src/graph.cpp.i
 .PHONY : __/src/graph.cpp.i
 
 __/src/graph.s: __/src/graph.cpp.s
@@ -176,6 +192,7 @@ __/src/graph.s: __/src/graph.cpp.s
 # target to generate assembly for a file
 __/src/graph.cpp.s:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/__/src/graph.cpp.s
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph_crud.dir/build.make tests/CMakeFiles/test_graph_crud.dir/__/src/graph.cpp.s
 .PHONY : __/src/graph.cpp.s
 
 __/src/storage.o: __/src/storage.cpp.o
@@ -226,6 +243,30 @@ test_graph.cpp.s:
 	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/test_graph.cpp.s
 .PHONY : test_graph.cpp.s
 
+test_graph_crud.o: test_graph_crud.cpp.o
+.PHONY : test_graph_crud.o
+
+# target to build an object file
+test_graph_crud.cpp.o:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph_crud.dir/build.make tests/CMakeFiles/test_graph_crud.dir/test_graph_crud.cpp.o
+.PHONY : test_graph_crud.cpp.o
+
+test_graph_crud.i: test_graph_crud.cpp.i
+.PHONY : test_graph_crud.i
+
+# target to preprocess a source file
+test_graph_crud.cpp.i:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph_crud.dir/build.make tests/CMakeFiles/test_graph_crud.dir/test_graph_crud.cpp.i
+.PHONY : test_graph_crud.cpp.i
+
+test_graph_crud.s: test_graph_crud.cpp.s
+.PHONY : test_graph_crud.s
+
+# target to generate assembly for a file
+test_graph_crud.cpp.s:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph_crud.dir/build.make tests/CMakeFiles/test_graph_crud.dir/test_graph_crud.cpp.s
+.PHONY : test_graph_crud.cpp.s
+
 test_storage.o: test_storage.cpp.o
 .PHONY : test_storage.o
 
@@ -260,6 +301,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... test_graph"
+	@echo "... test_graph_crud"
 	@echo "... test_storage"
 	@echo "... __/src/graph.o"
 	@echo "... __/src/graph.i"
@@ -270,6 +312,9 @@ help:
 	@echo "... test_graph.o"
 	@echo "... test_graph.i"
 	@echo "... test_graph.s"
+	@echo "... test_graph_crud.o"
+	@echo "... test_graph_crud.i"
+	@echo "... test_graph_crud.s"
 	@echo "... test_storage.o"
 	@echo "... test_storage.i"
 	@echo "... test_storage.s"

@@ -3,6 +3,8 @@
 #include <sstream>
 #include <algorithm>
 #include <cstdlib>
+#include <cmath>
+#include <numeric>
 
 Graph::Graph() = default;
 
@@ -277,4 +279,151 @@ Status Graph::saveEdges(const std::string& csvPath) const {
 
     file.close();
     return Status::OK;
+}
+
+// ============ CRUD 操作实现 ============
+
+Status Graph::addCity(int id, const std::string& name, double x, double y) {
+    // 检查id是否已存在
+    if (cityIdIndex_.find(id) != cityIdIndex_.end()) {
+        return Status::ERR_DUP_CITY;
+    }
+
+    // 添加城市
+    cityIdIndex_[id] = cities_.size();
+    cities_.push_back({id, name, x, y});
+    return Status::OK;
+}
+
+Status Graph::updateCity(int id, const std::string& name, double x, double y) {
+    auto it = cityIdIndex_.find(id);
+    if (it == cityIdIndex_.end()) {
+        return Status::ERR_CITY_NOT_FOUND;
+    }
+
+    int idx = it->second;
+    cities_[idx].name = name;
+    cities_[idx].x = x;
+    cities_[idx].y = y;
+    return Status::OK;
+}
+
+Status Graph::removeCity(int id) {
+    auto it = cityIdIndex_.find(id);
+    if (it == cityIdIndex_.end()) {
+        return Status::ERR_CITY_NOT_FOUND;
+    }
+
+    int idx = it->second;
+
+    // 删除所有关联的边
+    edges_.erase(
+        std::remove_if(edges_.begin(), edges_.end(),
+                       [id](const Edge& e) { return e.from == id || e.to == id; }),
+        edges_.end()
+    );
+
+    // 删除城市
+    cities_.erase(cities_.begin() + idx);
+
+    // 重建索引映射
+    cityIdIndex_.clear();
+    for (int i = 0; i < static_cast<int>(cities_.size()); i++) {
+        cityIdIndex_[cities_[i].id] = i;
+    }
+
+    return Status::OK;
+}
+
+std::vector<City> Graph::listCities() const {
+    // 按 id 排序后返回
+    std::vector<City> result = cities_;
+    std::sort(result.begin(), result.end(),
+              [](const City& a, const City& b) { return a.id < b.id; });
+    return result;
+}
+
+Status Graph::addEdge(int from, int to) {
+    // 检查端点是否存在
+    if (cityIdIndex_.find(from) == cityIdIndex_.end() ||
+        cityIdIndex_.find(to) == cityIdIndex_.end()) {
+        return Status::ERR_EDGE_BAD_ENDPOINT;
+    }
+
+    // 检查自环
+    if (from == to) {
+        return Status::ERR_EDGE_INVALID;
+    }
+
+    // 检查重边（无向图：既不能有(from,to)也不能有(to,from)）
+    for (const auto& edge : edges_) {
+        if ((edge.from == from && edge.to == to) ||
+            (edge.from == to && edge.to == from)) {
+            return Status::ERR_EDGE_INVALID;
+        }
+    }
+
+    // 计算边权值（欧氏距离）
+    const City* cityFrom = findCityById(from);
+    const City* cityTo = findCityById(to);
+    double dx = cityFrom->x - cityTo->x;
+    double dy = cityFrom->y - cityTo->y;
+    double dist = std::sqrt(dx * dx + dy * dy);
+    long long weight = std::llround(dist);
+
+    // 添加边（保持有向性，从from到to）
+    edges_.push_back({from, to, static_cast<double>(weight)});
+    return Status::OK;
+}
+
+Status Graph::removeEdge(int from, int to) {
+    auto it = std::find_if(
+        edges_.begin(), edges_.end(),
+        [from, to](const Edge& e) {
+            return (e.from == from && e.to == to) || 
+                   (e.from == to && e.to == from);
+        }
+    );
+
+    if (it == edges_.end()) {
+        return Status::ERR_EDGE_NOT_FOUND;
+    }
+
+    edges_.erase(it);
+    return Status::OK;
+}
+
+std::vector<Edge> Graph::listEdges() const {
+    // 按 from, to 排序后返回
+    std::vector<Edge> result = edges_;
+    std::sort(result.begin(), result.end(),
+              [](const Edge& a, const Edge& b) {
+                  if (a.from != b.from) return a.from < b.from;
+                  return a.to < b.to;
+              });
+    return result;
+}
+
+bool Graph::hasEdge(int from, int to) const {
+    return std::any_of(
+        edges_.begin(), edges_.end(),
+        [from, to](const Edge& e) {
+            return (e.from == from && e.to == to) || 
+                   (e.from == to && e.to == from);
+        }
+    );
+}
+
+long long Graph::getEdgeWeight(int from, int to) const {
+    const City* cityFrom = findCityById(from);
+    const City* cityTo = findCityById(to);
+    
+    if (cityFrom == nullptr || cityTo == nullptr) {
+        return -1;
+    }
+
+    double dx = cityFrom->x - cityTo->x;
+    double dy = cityFrom->y - cityTo->y;
+    double dist = std::sqrt(dx * dx + dy * dy);
+    return std::llround(dist);
 }

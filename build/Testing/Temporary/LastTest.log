@@ -1,10 +1,10 @@
-Start testing: Mar 01 02:36 CST
+Start testing: Mar 01 02:43 CST
 ----------------------------------------------------------
-1/3 Testing: test_version
-1/3 Test: test_version
+1/4 Testing: test_version
+1/4 Test: test_version
 Command: "/home/scandi/DataStructureCouresDesign/build/netdesign" "--version"
 Directory: /home/scandi/DataStructureCouresDesign/build/tests
-"test_version" start time: Mar 01 02:36 CST
+"test_version" start time: Mar 01 02:43 CST
 Output:
 ----------------------------------------------------------
 [OK] version=0.1
@@ -13,15 +13,15 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] version=0\.1]
-"test_version" end time: Mar 01 02:36 CST
+"test_version" end time: Mar 01 02:43 CST
 "test_version" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-2/3 Testing: test_graph
-2/3 Test: test_graph
+2/4 Testing: test_graph
+2/4 Test: test_graph
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_graph"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_graph" start time: Mar 01 02:36 CST
+"test_graph" start time: Mar 01 02:43 CST
 Output:
 ----------------------------------------------------------
 Running Graph unit tests...
@@ -43,15 +43,51 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_graph" end time: Mar 01 02:36 CST
+"test_graph" end time: Mar 01 02:43 CST
 "test_graph" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-3/3 Testing: test_storage
-3/3 Test: test_storage
+3/4 Testing: test_graph_crud
+3/4 Test: test_graph_crud
+Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_graph_crud"
+Directory: /home/scandi/DataStructureCouresDesign
+"test_graph_crud" start time: Mar 01 02:43 CST
+Output:
+----------------------------------------------------------
+Running Graph CRUD unit tests...
+[OK] test_add_city_success passed
+[OK] test_add_city_duplicate_id passed
+[OK] test_update_city_success passed
+[OK] test_update_city_not_found passed
+[OK] test_remove_city_success passed
+[OK] test_remove_city_not_found passed
+[OK] test_add_edge_success passed
+[OK] test_add_edge_bad_endpoint passed
+[OK] test_add_edge_self_loop passed
+[OK] test_add_edge_duplicate passed
+[OK] test_remove_edge_success passed
+[OK] test_remove_edge_not_found passed
+[OK] test_remove_city_cascade_delete_edges passed
+[OK] test_edge_weight_calculation passed
+[OK] test_edge_weight_calculation_rounding passed
+[OK] test_list_cities_sorted passed
+[OK] test_list_edges_sorted passed
+
+[OK] all tests passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Pass Reason:
+Required regular expression found. Regex=[\[OK\] all tests passed]
+"test_graph_crud" end time: Mar 01 02:43 CST
+"test_graph_crud" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/4 Testing: test_storage
+4/4 Test: test_storage
 Command: "/home/scandi/DataStructureCouresDesign/build/tests/test_storage"
 Directory: /home/scandi/DataStructureCouresDesign
-"test_storage" start time: Mar 01 02:36 CST
+"test_storage" start time: Mar 01 02:43 CST
 Output:
 ----------------------------------------------------------
 Running Storage unit tests...
@@ -71,8 +107,8 @@ Test time =   0.00 sec
 ----------------------------------------------------------
 Test Pass Reason:
 Required regular expression found. Regex=[\[OK\] all tests passed]
-"test_storage" end time: Mar 01 02:36 CST
+"test_storage" end time: Mar 01 02:43 CST
 "test_storage" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Mar 01 02:36 CST
+End testing: Mar 01 02:43 CST

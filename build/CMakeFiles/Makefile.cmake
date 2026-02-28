@@ -147,5 +147,6 @@ set(CMAKE_MAKEFILE_PRODUCTS
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/netdesign.dir/DependInfo.cmake"
   "tests/CMakeFiles/test_graph.dir/DependInfo.cmake"
+  "tests/CMakeFiles/test_graph_crud.dir/DependInfo.cmake"
   "tests/CMakeFiles/test_storage.dir/DependInfo.cmake"
   )

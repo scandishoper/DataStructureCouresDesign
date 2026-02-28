@@ -153,6 +153,19 @@ test_graph/fast:
 .PHONY : test_graph/fast
 
 #=============================================================================
+# Target rules for targets named test_graph_crud
+
+# Build rule for target.
+test_graph_crud: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_graph_crud
+.PHONY : test_graph_crud
+
+# fast build rule for target.
+test_graph_crud/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph_crud.dir/build.make tests/CMakeFiles/test_graph_crud.dir/build
+.PHONY : test_graph_crud/fast
+
+#=============================================================================
 # Target rules for targets named test_storage
 
 # Build rule for target.
@@ -248,6 +261,7 @@ help:
 	@echo "... test"
 	@echo "... netdesign"
 	@echo "... test_graph"
+	@echo "... test_graph_crud"
 	@echo "... test_storage"
 	@echo "... src/graph.o"
 	@echo "... src/graph.i"
