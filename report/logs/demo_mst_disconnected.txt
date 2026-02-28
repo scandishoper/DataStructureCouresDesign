@@ -1,0 +1,10 @@
+[OK] baseline=mst edges=65 total=3097
+[OK] mst u=1 v=2 w=26
+[OK] mst u=2 v=3 w=62
+[OK] mst u=3 v=4 w=37
+[OK] mst u=3 v=66 w=67
+[OK] mst u=4 v=5 w=44
+[OK] mst u=5 v=6 w=55
+[OK] mst u=5 v=37 w=58
+[OK] mst u=6 v=7 w=20
+[OK] mst u=7 v=8 w=59
