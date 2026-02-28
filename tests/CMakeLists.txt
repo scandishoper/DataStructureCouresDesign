@@ -4,7 +4,20 @@ add_test(
     COMMAND ${CMAKE_BINARY_DIR}/netdesign --version
 )
 
-# Set test property to check output
 set_tests_properties(test_version PROPERTIES
     PASS_REGULAR_EXPRESSION "\\[OK\\] version=0\\.1"
+)
+
+# Unit test for graph module
+add_executable(test_graph test_graph.cpp ${CMAKE_SOURCE_DIR}/src/graph.cpp)
+target_include_directories(test_graph PRIVATE ${CMAKE_SOURCE_DIR}/include)
+
+add_test(
+    NAME test_graph
+    COMMAND test_graph
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+)
+
+set_tests_properties(test_graph PROPERTIES
+    PASS_REGULAR_EXPRESSION "\\[OK\\] all tests passed"
 )

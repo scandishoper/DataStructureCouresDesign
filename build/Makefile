@@ -139,6 +139,43 @@ netdesign/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/netdesign.dir/build.make CMakeFiles/netdesign.dir/build
 .PHONY : netdesign/fast
 
+#=============================================================================
+# Target rules for targets named test_graph
+
+# Build rule for target.
+test_graph: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_graph
+.PHONY : test_graph
+
+# fast build rule for target.
+test_graph/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/build
+.PHONY : test_graph/fast
+
+src/graph.o: src/graph.cpp.o
+.PHONY : src/graph.o
+
+# target to build an object file
+src/graph.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/netdesign.dir/build.make CMakeFiles/netdesign.dir/src/graph.cpp.o
+.PHONY : src/graph.cpp.o
+
+src/graph.i: src/graph.cpp.i
+.PHONY : src/graph.i
+
+# target to preprocess a source file
+src/graph.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/netdesign.dir/build.make CMakeFiles/netdesign.dir/src/graph.cpp.i
+.PHONY : src/graph.cpp.i
+
+src/graph.s: src/graph.cpp.s
+.PHONY : src/graph.s
+
+# target to generate assembly for a file
+src/graph.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/netdesign.dir/build.make CMakeFiles/netdesign.dir/src/graph.cpp.s
+.PHONY : src/graph.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -173,6 +210,10 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... netdesign"
+	@echo "... test_graph"
+	@echo "... src/graph.o"
+	@echo "... src/graph.i"
+	@echo "... src/graph.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

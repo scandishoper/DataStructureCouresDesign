@@ -126,6 +126,68 @@ depend:
 	cd /home/scandi/DataStructureCouresDesign/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
+# Convenience name for target.
+tests/CMakeFiles/test_graph.dir/rule:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_graph.dir/rule
+.PHONY : tests/CMakeFiles/test_graph.dir/rule
+
+# Convenience name for target.
+test_graph: tests/CMakeFiles/test_graph.dir/rule
+.PHONY : test_graph
+
+# fast build rule for target.
+test_graph/fast:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/build
+.PHONY : test_graph/fast
+
+__/src/graph.o: __/src/graph.cpp.o
+.PHONY : __/src/graph.o
+
+# target to build an object file
+__/src/graph.cpp.o:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/__/src/graph.cpp.o
+.PHONY : __/src/graph.cpp.o
+
+__/src/graph.i: __/src/graph.cpp.i
+.PHONY : __/src/graph.i
+
+# target to preprocess a source file
+__/src/graph.cpp.i:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/__/src/graph.cpp.i
+.PHONY : __/src/graph.cpp.i
+
+__/src/graph.s: __/src/graph.cpp.s
+.PHONY : __/src/graph.s
+
+# target to generate assembly for a file
+__/src/graph.cpp.s:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/__/src/graph.cpp.s
+.PHONY : __/src/graph.cpp.s
+
+test_graph.o: test_graph.cpp.o
+.PHONY : test_graph.o
+
+# target to build an object file
+test_graph.cpp.o:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/test_graph.cpp.o
+.PHONY : test_graph.cpp.o
+
+test_graph.i: test_graph.cpp.i
+.PHONY : test_graph.i
+
+# target to preprocess a source file
+test_graph.cpp.i:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/test_graph.cpp.i
+.PHONY : test_graph.cpp.i
+
+test_graph.s: test_graph.cpp.s
+.PHONY : test_graph.s
+
+# target to generate assembly for a file
+test_graph.cpp.s:
+	cd /home/scandi/DataStructureCouresDesign/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_graph.dir/build.make tests/CMakeFiles/test_graph.dir/test_graph.cpp.s
+.PHONY : test_graph.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -135,6 +197,13 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... test_graph"
+	@echo "... __/src/graph.o"
+	@echo "... __/src/graph.i"
+	@echo "... __/src/graph.s"
+	@echo "... test_graph.o"
+	@echo "... test_graph.i"
+	@echo "... test_graph.s"
 .PHONY : help
 
 

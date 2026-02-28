@@ -4,8 +4,14 @@ project(DataStructureProject)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Include directories
+include_directories(${CMAKE_SOURCE_DIR}/include)
+
+# Source files
+set(CORE_SOURCES src/graph.cpp)
+
 # Main executable
-add_executable(netdesign src/main.cpp)
+add_executable(netdesign src/main.cpp ${CORE_SOURCES})
 
 # Enable testing
 enable_testing()
