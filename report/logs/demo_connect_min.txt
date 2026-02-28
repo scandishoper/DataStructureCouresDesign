@@ -1,0 +1,4 @@
+[OK] already_connected=false comps=3 added_edges=2 added_total=6
+[OK] add u=2 v=29 w=4
+[OK] add u=19 v=50 w=2
+[OK] connected_after=true

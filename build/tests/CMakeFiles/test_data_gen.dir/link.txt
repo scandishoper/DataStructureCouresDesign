@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/test_data_gen.dir/link.d CMakeFiles/test_data_gen.dir/test_data_gen.cpp.o CMakeFiles/test_data_gen.dir/__/src/graph.cpp.o CMakeFiles/test_data_gen.dir/__/src/storage.cpp.o -o test_data_gen

@@ -1,5 +1,7 @@
 #include <iostream>
 #include <string>
+#include <algorithm>
+#include <climits>
 #include "storage.h"
 #include "graph.h"
 
@@ -102,6 +104,220 @@ int main(int argc, char* argv[]) {
                 std::cout << std::endl;
             }
             return 0;
+        } else if (subCmd == "--connect-min") {
+            auto result = graph.addMinEdgesToConnect();
+            std::cout << "[OK] already_connected=" << (result.already_connected ? "true" : "false")
+                      << " comps=" << result.num_components 
+                      << " added_edges=" << result.added_edges.size()
+                      << " added_total=" << result.added_total_weight << std::endl;
+            
+            // 输出新增边（按(min(u,v), max(u,v))排序）
+            auto edges_sorted = result.added_edges;
+            std::sort(edges_sorted.begin(), edges_sorted.end(),
+                      [](const Edge& a, const Edge& b) {
+                          int au = std::min(a.from, a.to);
+                          int av = std::max(a.from, a.to);
+                          int bu = std::min(b.from, b.to);
+                          int bv = std::max(b.from, b.to);
+                          if (au != bu) return au < bu;
+                          return av < bv;
+                      });
+            
+            for (const auto& edge : edges_sorted) {
+                std::cout << "[OK] add u=" << edge.from << " v=" << edge.to 
+                          << " w=" << static_cast<long long>(edge.cost) << std::endl;
+            }
+            
+            std::cout << "[OK] connected_after=" << (graph.isConnected() ? "true" : "false") << std::endl;
+            return 0;
+        } else if (subCmd == "--dijkstra") {
+            // netdesign --load <cities> <edges> --dijkstra <src_id> [--top <k>]
+            if (argc < 6) {
+                std::cerr << "[ERR:ERR_INVALID_PARAM] Usage: netdesign --load <cities> <edges> --dijkstra <src_id> [--top <k>]" << std::endl;
+                return 1;
+            }
+            
+            int src_id = std::stoi(argv[5]);
+            int k = -1;  // -1 means show all
+            
+            // 检查是否有 --top <k>
+            if (argc >= 8 && std::string(argv[6]) == "--top") {
+                k = std::stoi(argv[7]);
+            }
+            
+            // 检查源点是否存在
+            if (graph.findCityById(src_id) == nullptr) {
+                std::cout << "[ERR:CITY_NOT_FOUND]" << std::endl;
+                return 1;
+            }
+            
+            // 运行Dijkstra
+            auto dijkResult = graph.dijkstra(src_id);
+            
+            // 统计可达和不可达节点
+            int reachable = 0;
+            int unreachable = 0;
+            std::vector<std::pair<long long, int>> reachable_nodes;  // (dist, node_id)
+            
+            for (const auto& city : graph.listCities()) {
+                if (city.id == src_id) continue;  // 不统计源点
+                
+                if (dijkResult.dist[city.id] == LLONG_MAX) {
+                    unreachable++;
+                } else {
+                    reachable++;
+                    reachable_nodes.push_back({dijkResult.dist[city.id], city.id});
+                }
+            }
+            
+            // 按距离排序，距离相同按node_id排序
+            std::sort(reachable_nodes.begin(), reachable_nodes.end(),
+                      [](const auto& a, const auto& b) {
+                          if (a.first != b.first) return a.first < b.first;
+                          return a.second < b.second;
+                      });
+            
+            // 输出统计信息
+            std::cout << "[OK] src=" << src_id << " reachable=" << reachable 
+                      << " unreachable=" << unreachable << std::endl;
+            
+            // 输出路径信息
+            int count = 0;
+            for (const auto& [dist, to_id] : reachable_nodes) {
+                if (k > 0 && count >= k) break;
+                
+                // 恢复路径
+                std::string path;
+                int current = to_id;
+                std::vector<int> path_nodes;
+                
+                while (current != -1) {
+                    path_nodes.push_back(current);
+                    current = dijkResult.parent[current];
+                }
+                
+                // 反向输出路径
+                std::reverse(path_nodes.begin(), path_nodes.end());
+                for (int i = 0; i < static_cast<int>(path_nodes.size()); i++) {
+                    if (i > 0) path += "->";
+                    path += std::to_string(path_nodes[i]);
+                }
+                
+                std::cout << "[OK] to=" << to_id << " dist=" << dist << " path=" << path << std::endl;
+                count++;
+            }
+            
+            return 0;
+        } else if (subCmd == "--tour") {
+            // netdesign --load <cities> <edges> --tour <src_id> [--seed <seed>]
+            if (argc < 6) {
+                std::cerr << "[ERR:ERR_INVALID_PARAM] Usage: netdesign --load <cities> <edges> --tour <src_id> [--seed <seed>]" << std::endl;
+                return 1;
+            }
+            
+            int src_id = std::stoi(argv[5]);
+            int seed = 0;
+            
+            // 检查是否有 --seed
+            if (argc >= 8 && std::string(argv[6]) == "--seed") {
+                seed = std::stoi(argv[7]);
+            }
+            
+            // 检查源点是否存在
+            if (graph.findCityById(src_id) == nullptr) {
+                std::cout << "[ERR:CITY_NOT_FOUND]" << std::endl;
+                return 1;
+            }
+            
+            auto tourResult = graph.greedyTour(src_id, seed);
+            
+            std::cout << "[OK] mode=visit_all start=" << tourResult.start 
+                      << " length=" << tourResult.total_distance 
+                      << " nodes=" << tourResult.route.size() << std::endl;
+            
+            // 输出路由
+            std::cout << "[OK] route=";
+            for (int i = 0; i < static_cast<int>(tourResult.route.size()); i++) {
+                if (i > 0) std::cout << "->";
+                std::cout << tourResult.route[i];
+            }
+            std::cout << std::endl;
+            
+            return 0;
+        } else if (subCmd == "--tour-cycle") {
+            // netdesign --load <cities> <edges> --tour-cycle <src_id> [--seed <seed>]
+            if (argc < 6) {
+                std::cerr << "[ERR:ERR_INVALID_PARAM] Usage: netdesign --load <cities> <edges> --tour-cycle <src_id> [--seed <seed>]" << std::endl;
+                return 1;
+            }
+            
+            int src_id = std::stoi(argv[5]);
+            int seed = 0;
+            
+            // 检查是否有 --seed
+            if (argc >= 8 && std::string(argv[6]) == "--seed") {
+                seed = std::stoi(argv[7]);
+            }
+            
+            // 检查源点是否存在
+            if (graph.findCityById(src_id) == nullptr) {
+                std::cout << "[ERR:CITY_NOT_FOUND]" << std::endl;
+                return 1;
+            }
+            
+            auto tourResult = graph.greedyTourCycle(src_id, seed);
+            
+            std::cout << "[OK] mode=tour_cycle start=" << tourResult.start 
+                      << " length=" << tourResult.total_distance 
+                      << " nodes=" << tourResult.route.size() << std::endl;
+            
+            // 输出路由
+            std::cout << "[OK] route=";
+            for (int i = 0; i < static_cast<int>(tourResult.route.size()); i++) {
+                if (i > 0) std::cout << "->";
+                std::cout << tourResult.route[i];
+            }
+            std::cout << std::endl;
+            
+            return 0;
+        } else if (subCmd == "--wire") {
+            // netdesign --load <cities> <edges> --wire mst
+            if (argc < 6) {
+                std::cerr << "[ERR:ERR_INVALID_PARAM] Usage: netdesign --load <cities> <edges> --wire mst" << std::endl;
+                return 1;
+            }
+            
+            std::string wireType = argv[5];
+            
+            if (wireType == "mst") {
+                auto mstResult = graph.minimumSpanningTree();
+                
+                std::cout << "[OK] baseline=mst edges=" << mstResult.edge_count 
+                          << " total=" << mstResult.total_weight << std::endl;
+                
+                // 输出边（按(min(u,v), max(u,v))排序）
+                auto edges_sorted = mstResult.edges;
+                std::sort(edges_sorted.begin(), edges_sorted.end(),
+                          [](const Edge& a, const Edge& b) {
+                              int au = std::min(a.from, a.to);
+                              int av = std::max(a.from, a.to);
+                              int bu = std::min(b.from, b.to);
+                              int bv = std::max(b.from, b.to);
+                              if (au != bu) return au < bu;
+                              return av < bv;
+                          });
+                
+                for (const auto& edge : edges_sorted) {
+                    std::cout << "[OK] mst u=" << std::min(edge.from, edge.to) 
+                              << " v=" << std::max(edge.from, edge.to) 
+                              << " w=" << static_cast<long long>(edge.cost) << std::endl;
+                }
+                
+                return 0;
+            } else {
+                std::cerr << "[ERR:ERR_INVALID_PARAM] Unknown wire type: " << wireType << std::endl;
+                return 1;
+            }
         } else {
             std::cerr << "[ERR:ERR_INVALID_PARAM] Unknown subcommand: " << subCmd << std::endl;
             return 1;

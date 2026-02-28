@@ -7,6 +7,8 @@
 #include <numeric>
 #include <queue>
 #include <set>
+#include <functional>
+#include <climits>
 
 Graph::Graph() = default;
 
@@ -532,6 +534,328 @@ std::vector<std::vector<int>> Graph::connectedComponents() const {
               [](const std::vector<int>& a, const std::vector<int>& b) {
                   return a[0] < b[0];
               });
+
+    return result;
+}
+
+// ============ 最小补边算法 ============
+
+ConnectResult Graph::addMinEdgesToConnect() {
+    ConnectResult result;
+    auto comps = connectedComponents();
+    
+    result.already_connected = (comps.size() <= 1);
+    result.num_components = comps.size();
+    result.added_edges.clear();
+    result.added_total_weight = 0;
+
+    // 如果已连通，无需补边
+    if (result.already_connected) {
+        return result;
+    }
+
+    // 构建分量之间的最短距离边
+    struct CompEdge {
+        int from_comp;
+        int to_comp;
+        int from_city;
+        int to_city;
+        long long weight;
+
+        bool operator<(const CompEdge& other) const {
+            return weight < other.weight;
+        }
+    };
+
+    std::vector<CompEdge> comp_edges;
+
+    // 计算每对分量之间的最短边
+    for (int i = 0; i < static_cast<int>(comps.size()); i++) {
+        for (int j = i + 1; j < static_cast<int>(comps.size()); j++) {
+            long long min_weight = LLONG_MAX;
+            int best_u = -1, best_v = -1;
+
+            // 枚举分量i中的每个城市与分量j中的每个城市
+            for (int u : comps[i]) {
+                for (int v : comps[j]) {
+                    long long w = getEdgeWeight(u, v);
+                    if (w < min_weight) {
+                        min_weight = w;
+                        best_u = u;
+                        best_v = v;
+                    }
+                }
+            }
+
+            if (best_u != -1) {
+                comp_edges.push_back({i, j, best_u, best_v, min_weight});
+            }
+        }
+    }
+
+    // 在分量图上使用Kruskal算法求MST
+    std::sort(comp_edges.begin(), comp_edges.end());
+
+    // Union-Find用于检测环
+    std::vector<int> parent(comps.size());
+    for (int i = 0; i < static_cast<int>(comps.size()); i++) {
+        parent[i] = i;
+    }
+
+    std::function<int(int)> find = [&](int x) {
+        if (parent[x] != x) {
+            parent[x] = find(parent[x]);
+        }
+        return parent[x];
+    };
+
+    // Kruskal MST
+    for (const auto& edge : comp_edges) {
+        int root_i = find(edge.from_comp);
+        int root_j = find(edge.to_comp);
+
+        if (root_i != root_j) {
+            // 添加边到图中
+            addEdge(edge.from_city, edge.to_city);
+
+            // 记录新增边
+            result.added_edges.push_back({edge.from_city, edge.to_city, 
+                                         static_cast<double>(edge.weight)});
+            result.added_total_weight += edge.weight;
+
+            // Union
+            parent[root_i] = root_j;
+        }
+    }
+
+    return result;
+}
+
+DijkstraResult Graph::dijkstra(int src) const {
+    DijkstraResult result;
+    result.src = src;
+
+    // 检查源点是否存在
+    if (findCityById(src) == nullptr) {
+        return result;  // 空结果表示源点不存在
+    }
+
+    // 初始化：所有节点距离无穷大，除了源点距离为0
+    std::map<int, long long> dist;
+    std::map<int, bool> visited;
+    
+    for (const auto& city : cities_) {
+        dist[city.id] = LLONG_MAX;
+        visited[city.id] = false;
+        result.parent[city.id] = -1;  // -1 表示无父节点
+    }
+    dist[src] = 0;
+    result.parent[src] = -1;
+
+    // 优先队列：(距离, 节点ID)
+    // 自定义比较器使得最小距离优先
+    auto cmp = [](const std::pair<long long, int>& a, const std::pair<long long, int>& b) {
+        return a.first > b.first;
+    };
+    std::priority_queue<std::pair<long long, int>, 
+                        std::vector<std::pair<long long, int>>,
+                        decltype(cmp)> pq(cmp);
+    pq.push({0, src});
+
+    while (!pq.empty()) {
+        auto [d, u] = pq.top();
+        pq.pop();
+
+        if (visited[u]) continue;
+        visited[u] = true;
+
+        // 遍历 u 的所有出边
+        for (const auto& edge : edges_) {
+            if (edge.from != u) continue;
+            
+            int v = edge.to;
+            long long weight = getEdgeWeight(edge.from, edge.to);
+
+            // 松弛操作
+            if (!visited[v] && dist[u] != LLONG_MAX && dist[u] + weight < dist[v]) {
+                dist[v] = dist[u] + weight;
+                result.parent[v] = u;
+                pq.push({dist[v], v});
+            }
+        }
+    }
+
+    result.dist = dist;
+    return result;
+}
+
+TourResult Graph::greedyTour(int src, int seed) const {
+    TourResult result;
+    result.start = src;
+    result.is_cycle = false;
+    result.total_distance = 0;
+
+    // 检查源点是否存在
+    if (findCityById(src) == nullptr) {
+        return result;  // 空结果
+    }
+
+    // 如果只有一个城市
+    if (cities_.size() <= 1) {
+        result.route.push_back(src);
+        return result;
+    }
+
+    // 使用伪随机排列：根据seed排列城市ID以确保稳定输出
+    std::vector<int> city_ids;
+    for (const auto& city : cities_) {
+        if (city.id != src) {
+            city_ids.push_back(city.id);
+        }
+    }
+
+    // 简单的可重复排列（使用seed）
+    // seed为0时采用默认顺序（按ID）
+    if (seed == 0) {
+        std::sort(city_ids.begin(), city_ids.end());
+    } else {
+        // 使用seed做确定性排列
+        std::srand(seed);
+        for (int i = 0; i < static_cast<int>(city_ids.size()); i++) {
+            int j = i + (std::rand() % (city_ids.size() - i));
+            std::swap(city_ids[i], city_ids[j]);
+        }
+    }
+
+    result.route.push_back(src);
+    int current = src;
+
+    // 贪心访问：按预定顺序依次选择目标，用Dijkstra求最短路
+    for (int target : city_ids) {
+        auto dijkResult = dijkstra(current);
+        
+        if (dijkResult.dist[target] == LLONG_MAX) {
+            // 不可达，跳过
+            continue;
+        }
+
+        // 追踪路径
+        std::vector<int> path;
+        int node = target;
+        while (node != -1) {
+            path.push_back(node);
+            node = dijkResult.parent[node];
+        }
+        std::reverse(path.begin(), path.end());
+
+        // 拼接到路由中（跳过第一个，它是current）
+        for (int i = 1; i < static_cast<int>(path.size()); i++) {
+            if (i > 1 || path[i] != current) {
+                result.route.push_back(path[i]);
+            }
+        }
+
+        result.total_distance += dijkResult.dist[target];
+        current = target;
+    }
+
+    return result;
+}
+
+TourResult Graph::greedyTourCycle(int src, int seed) const {
+    TourResult result = greedyTour(src, seed);
+    result.is_cycle = true;
+
+    // 从最后位置回到起点
+    if (!result.route.empty()) {
+        int last = result.route.back();
+        auto dijkResult = dijkstra(last);
+        
+        if (dijkResult.dist[src] != LLONG_MAX) {
+            // 追踪从last回到src的路径
+            std::vector<int> path;
+            int node = src;
+            while (node != -1) {
+                path.push_back(node);
+                node = dijkResult.parent[node];
+            }
+            std::reverse(path.begin(), path.end());
+
+            // 拼接路径（跳过起点）
+            for (int i = 1; i < static_cast<int>(path.size()); i++) {
+                result.route.push_back(path[i]);
+            }
+
+            result.total_distance += dijkResult.dist[src];
+        }
+    }
+
+    return result;
+}
+
+MSTResult Graph::minimumSpanningTree() const {
+    MSTResult result;
+    result.edge_count = 0;
+    result.total_weight = 0;
+
+    if (cities_.empty()) {
+        return result;
+    }
+
+    // 使用Prim算法求MST
+    // 将有向边转换为无向边处理
+    std::set<int> visited;
+    std::priority_queue<std::pair<long long, std::pair<int, int>>,
+                        std::vector<std::pair<long long, std::pair<int, int>>>,
+                        std::greater<std::pair<long long, std::pair<int, int>>>> pq;
+
+    // 从第一个城市开始
+    int start = cities_[0].id;
+    visited.insert(start);
+
+    // 加入所有从start出发的边
+    for (const auto& edge : edges_) {
+        if (edge.from == start && visited.find(edge.to) == visited.end()) {
+            long long weight = getEdgeWeight(edge.from, edge.to);
+            pq.push({weight, {edge.from, edge.to}});
+        }
+        // 由于输入是有向图，也考虑反向边（无向处理）
+        if (edge.to == start && visited.find(edge.from) == visited.end()) {
+            long long weight = getEdgeWeight(edge.from, edge.to);
+            pq.push({weight, {edge.to, edge.from}});
+        }
+    }
+
+    while (!pq.empty() && visited.size() < cities_.size()) {
+        auto [weight, uv] = pq.top();
+        auto [u, v] = uv;
+        pq.pop();
+
+        if (visited.find(v) != visited.end()) {
+            continue;  // v已访问，跳过
+        }
+
+        // 添加边到MST
+        visited.insert(v);
+        int u_min = std::min(u, v);
+        int u_max = std::max(u, v);
+        result.edges.push_back({u_min, u_max, static_cast<double>(weight)});
+        result.total_weight += weight;
+        result.edge_count++;
+
+        // 加入所有从v出发的边
+        for (const auto& edge : edges_) {
+            if (edge.from == v && visited.find(edge.to) == visited.end()) {
+                long long w = getEdgeWeight(edge.from, edge.to);
+                pq.push({w, {edge.from, edge.to}});
+            }
+            // 反向边
+            if (edge.to == v && visited.find(edge.from) == visited.end()) {
+                long long w = getEdgeWeight(edge.from, edge.to);
+                pq.push({w, {edge.to, edge.from}});
+            }
+        }
+    }
 
     return result;
 }

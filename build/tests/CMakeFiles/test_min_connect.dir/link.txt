@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/test_min_connect.dir/link.d CMakeFiles/test_min_connect.dir/test_min_connect.cpp.o CMakeFiles/test_min_connect.dir/__/src/graph.cpp.o -o test_min_connect

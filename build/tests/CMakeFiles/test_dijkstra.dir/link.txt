@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/test_dijkstra.dir/link.d CMakeFiles/test_dijkstra.dir/test_dijkstra.cpp.o CMakeFiles/test_dijkstra.dir/__/src/graph.cpp.o -o test_dijkstra

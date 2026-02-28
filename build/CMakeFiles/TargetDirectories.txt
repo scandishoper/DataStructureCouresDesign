@@ -6,6 +6,11 @@
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_graph_crud.dir
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_storage.dir
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_connectivity.dir
+/home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_min_connect.dir
+/home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_dijkstra.dir
+/home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_tour.dir
+/home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_mst.dir
+/home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test_data_gen.dir
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/test.dir
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/edit_cache.dir
 /home/scandi/DataStructureCouresDesign/build/tests/CMakeFiles/rebuild_cache.dir

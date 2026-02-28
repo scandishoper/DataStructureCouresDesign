@@ -1,0 +1,11 @@
+# 编译 + 测试
+cmake -S . -B build && cmake --build build && ctest --test-dir build
+
+# 生成 50 城市连通图
+python3 tools/gen_data.py --n 50 --seed 42 --mode connected --out data_test
+
+# 生成 200 城市不连通图
+python3 tools/gen_data.py --n 200 --seed 43 --mode disconnected --out data_big
+
+# 运行完整演示（生成报告日志）
+bash tools/run_demo.sh

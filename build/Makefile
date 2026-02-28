@@ -191,6 +191,71 @@ test_connectivity/fast:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_connectivity.dir/build.make tests/CMakeFiles/test_connectivity.dir/build
 .PHONY : test_connectivity/fast
 
+#=============================================================================
+# Target rules for targets named test_min_connect
+
+# Build rule for target.
+test_min_connect: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_min_connect
+.PHONY : test_min_connect
+
+# fast build rule for target.
+test_min_connect/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_min_connect.dir/build.make tests/CMakeFiles/test_min_connect.dir/build
+.PHONY : test_min_connect/fast
+
+#=============================================================================
+# Target rules for targets named test_dijkstra
+
+# Build rule for target.
+test_dijkstra: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_dijkstra
+.PHONY : test_dijkstra
+
+# fast build rule for target.
+test_dijkstra/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_dijkstra.dir/build.make tests/CMakeFiles/test_dijkstra.dir/build
+.PHONY : test_dijkstra/fast
+
+#=============================================================================
+# Target rules for targets named test_tour
+
+# Build rule for target.
+test_tour: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_tour
+.PHONY : test_tour
+
+# fast build rule for target.
+test_tour/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_tour.dir/build.make tests/CMakeFiles/test_tour.dir/build
+.PHONY : test_tour/fast
+
+#=============================================================================
+# Target rules for targets named test_mst
+
+# Build rule for target.
+test_mst: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_mst
+.PHONY : test_mst
+
+# fast build rule for target.
+test_mst/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_mst.dir/build.make tests/CMakeFiles/test_mst.dir/build
+.PHONY : test_mst/fast
+
+#=============================================================================
+# Target rules for targets named test_data_gen
+
+# Build rule for target.
+test_data_gen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_data_gen
+.PHONY : test_data_gen
+
+# fast build rule for target.
+test_data_gen/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_data_gen.dir/build.make tests/CMakeFiles/test_data_gen.dir/build
+.PHONY : test_data_gen/fast
+
 src/graph.o: src/graph.cpp.o
 .PHONY : src/graph.o
 
@@ -274,9 +339,14 @@ help:
 	@echo "... test"
 	@echo "... netdesign"
 	@echo "... test_connectivity"
+	@echo "... test_data_gen"
+	@echo "... test_dijkstra"
 	@echo "... test_graph"
 	@echo "... test_graph_crud"
+	@echo "... test_min_connect"
+	@echo "... test_mst"
 	@echo "... test_storage"
+	@echo "... test_tour"
 	@echo "... src/graph.o"
 	@echo "... src/graph.i"
 	@echo "... src/graph.s"

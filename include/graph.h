@@ -35,6 +35,36 @@ struct Edge {
     double cost;
 };
 
+// 最小补边结构
+struct ConnectResult {
+    bool already_connected;       // 图已连通
+    int num_components;           // 原始分量数（补边前）
+    std::vector<Edge> added_edges; // 新增的边
+    long long added_total_weight;  // 新增边总权值
+};
+
+// Dijkstra 最短路结构
+struct DijkstraResult {
+    int src;                              // 源节点ID
+    std::map<int, long long> dist;        // 节点ID -> 距离
+    std::map<int, int> parent;            // 节点ID -> 父节点（用于路径恢复）
+};
+
+// Tour 结果结构体
+struct TourResult {
+    int start;                    // 起始城市ID
+    std::vector<int> route;       // 访问顺序的节点ID列表
+    long long total_distance;     // 总路径长度
+    bool is_cycle;               // 是否回到起点
+};
+
+// MST 结果结构体
+struct MSTResult {
+    std::vector<Edge> edges;      // MST 边列表（无向，存储时 from <= to）
+    long long total_weight;       // 总权值
+    int edge_count;              // 边数（应为 n-1）
+};
+
 // 图管理类（接口冻结，来自 SPEC.md）
 class Graph {
 public:
@@ -77,6 +107,19 @@ public:
     // 连通性分析
     bool isConnected() const;
     std::vector<std::vector<int>> connectedComponents() const;
+
+    // 最小补边：保留现有边，最小化新增边的总权值以连接所有分量
+    ConnectResult addMinEdgesToConnect();
+
+    // Dijkstra 单源最短路径
+    DijkstraResult dijkstra(int src) const;
+
+    // 启发式遍历所有城市（允许重复路径）
+    TourResult greedyTour(int src, int seed = 0) const;      // 访问所有，不必回到起点
+    TourResult greedyTourCycle(int src, int seed = 0) const; // 访问所有，回到起点
+
+    // 最小生成树
+    MSTResult minimumSpanningTree() const;
 
     // 清空数据
     void clear();

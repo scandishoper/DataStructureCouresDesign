@@ -1,0 +1,6 @@
+[OK] src=1 reachable=49 unreachable=0
+[OK] to=2 dist=41 path=1->2
+[OK] to=6 dist=70 path=1->2->6
+[OK] to=8 dist=90 path=1->2->8
+[OK] to=3 dist=106 path=1->2->3
+[OK] to=7 dist=106 path=1->2->6->7
